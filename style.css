@@ -36,7 +36,7 @@ html {
 body {
     background: var(--bg);
     color: var(--text);
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: Inter, system-ui, sans-serif;
     font-size: 16px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
@@ -47,7 +47,9 @@ a {
     text-decoration: none;
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible,
+video:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 5px;
 }
@@ -147,11 +149,13 @@ nav {
     color: var(--muted);
 }
 
-nav a {
+nav a,
+footer a {
     transition: color var(--transition);
 }
 
-nav a:hover {
+nav a:hover,
+footer a:hover {
     color: var(--accent);
 }
 
@@ -177,7 +181,31 @@ nav a:hover {
 
 
 /* ==============================
-   06. BUTTONS
+   06. AVAILABILITY
+============================== */
+
+.availability {
+    color: var(--accent);
+    font-size: 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.availability::before {
+    content: "";
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+
+/* ==============================
+   07. BUTTONS
 ============================== */
 
 .actions {
@@ -197,8 +225,13 @@ nav a:hover {
     border: 1px solid var(--line);
     border-radius: 6px;
 
+    font: inherit;
     font-size: 14px;
     font-weight: 650;
+
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
 
     transition:
         background var(--transition),
@@ -213,32 +246,27 @@ nav a:hover {
     border-color: var(--accent);
 }
 
-a.button:hover {
+.button:hover {
     transform: translateY(-3px);
     border-color: var(--accent);
 }
 
-a.button:not(.primary):hover {
+.button:not(.primary):hover {
     color: var(--accent);
 }
 
-a.primary:hover {
+.primary:hover {
     background: #d0ffa1;
-}
-
-.disabled {
-    color: var(--muted);
-    cursor: default;
 }
 
 
 /* ==============================
-   07. CREDENTIALS
+   08. CREDENTIALS
 ============================== */
 
 .credentials {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 24px;
     padding-block: 36px;
 }
@@ -249,7 +277,7 @@ a.primary:hover {
 
 .credentials strong {
     display: block;
-    font-size: 27px;
+    font-size: 25px;
     letter-spacing: -0.04em;
     margin-bottom: 4px;
 }
@@ -262,10 +290,11 @@ a.primary:hover {
 
 
 /* ==============================
-   08. FEATURED PROJECTS
+   09. PROJECTS
 ============================== */
 
-.projects {
+.projects,
+.skills {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
@@ -305,45 +334,51 @@ article .tag {
     margin-bottom: 10px;
 }
 
-.placeholder {
-    display: grid;
-    place-items: center;
 
-    aspect-ratio: 16 / 9;
-    width: 100%;
+/* ==============================
+   10. VIDEO SHOWCASES
+============================== */
 
-    background: #22252a;
-    border: 1px dashed #50545d;
-    border-radius: 6px;
-
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-align: center;
-
-    margin-bottom: 22px;
-}
-
-.projects img,
 .projects video {
     display: block;
     width: 100%;
+
     aspect-ratio: 16 / 9;
-    object-fit: cover;
+    object-fit: contain;
+
+    background: #22252a;
     border-radius: 6px;
+
     margin-bottom: 22px;
+    cursor: pointer;
+}
+
+.featured {
+    grid-column: 1 / -1;
+}
+
+.featured video {
+    max-height: 480px;
+}
+
+.role {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.tech {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    font-size: 12px;
 }
 
 
 /* ==============================
-   09. TECHNICAL EXPERTISE
+   11. TECHNICAL EXPERTISE
 ============================== */
 
 .skills {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
-    margin-top: 32px;
 }
 
 .skills article {
@@ -356,7 +391,7 @@ article .tag {
 
 
 /* ==============================
-   10. WHY WORK WITH ME
+   12. WHY WORK WITH ME
 ============================== */
 
 .three {
@@ -367,9 +402,15 @@ article .tag {
     background: transparent;
 }
 
+.experience {
+    margin-top: 32px;
+    border-left: 2px solid var(--accent);
+    padding-left: 20px;
+}
+
 
 /* ==============================
-   11. CONTACT
+   13. CONTACT
 ============================== */
 
 #contact {
@@ -377,7 +418,8 @@ article .tag {
     text-align: center;
 }
 
-#contact h2 {
+#contact h2,
+#contact > .muted {
     max-width: 700px;
     margin-inline: auto;
 }
@@ -390,9 +432,17 @@ article .tag {
     min-width: 120px;
 }
 
+.contact-detail,
+#copy-status {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+}
+
 
 /* ==============================
-   12. FOOTER
+   14. FOOTER
 ============================== */
 
 footer {
@@ -406,17 +456,9 @@ footer {
     font-size: 13px;
 }
 
-footer a {
-    transition: color var(--transition);
-}
-
-footer a:hover {
-    color: var(--accent);
-}
-
 
 /* ==============================
-   13. RESPONSIVENESS
+   15. RESPONSIVENESS
 ============================== */
 
 @media (max-width: 900px) {
@@ -431,6 +473,10 @@ footer a:hover {
 
     .three {
         grid-template-columns: 1fr;
+    }
+
+    .credentials {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
 }
@@ -496,7 +542,7 @@ footer a:hover {
 
 
 /* ==============================
-   14. ACCESSIBILITY
+   16. ACCESSIBILITY
 ============================== */
 
 @media (prefers-reduced-motion: reduce) {
