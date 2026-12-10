@@ -125,3 +125,219 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+
+// ==============================
+// PROJECT & SHOWCASE TELEMETRY
+// ==============================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const projects = {
+        "project-4": "slime_farm",
+        "project-5": "brainrots",
+        "project-6": "piggy_break",
+        "project-7": "anime_battlegrounds",
+        "project-8": "ai_framework"
+    };
+
+    const milestones = [5, 15, 30, 60];
+
+    const viewedProjects = new Set();
+    const viewedSections = new Set();
+    const visibilityTimers = new Map();
+
+    const hasConsent = () =>
+        Analytics.getConsent() === "accepted";
+
+
+    document.querySelectorAll(".showcase").forEach(video => {
+
+        const source = video.querySelector("source")?.src
+            || video.src;
+
+        const projectKey = source.match(/project-\d+/)?.[0];
+
+        const projectName = projects[projectKey];
+
+        if (!projectName) return;
+
+        const card = video.closest("article");
+
+        card.dataset.project = projectName;
+
+        let watchTime = 0;
+        let previousTime = null;
+        let playTracked = false;
+
+        const reachedMilestones = new Set();
+
+
+        video.addEventListener("playing", () => {
+
+            previousTime = video.currentTime;
+
+        });
+
+
+        video.addEventListener("timeupdate", () => {
+
+            const currentTime = video.currentTime;
+
+            const delta = previousTime === null
+                ? 0
+                : currentTime - previousTime;
+
+            previousTime = currentTime;
+
+            if (
+                !hasConsent() ||
+                document.hidden ||
+                video.paused ||
+                video.seeking
+            ) return;
+
+            // Ignore seeks and loop resets.
+            if (delta <= 0 || delta > 2) return;
+
+            watchTime += delta / video.playbackRate;
+
+
+            // Qualified showcase playback.
+            if (!playTracked && watchTime >= 3) {
+
+                playTracked = true;
+
+                Analytics.track("showcase_play", {
+                    project_name: projectName
+                });
+
+            }
+
+
+            // Engagement milestones.
+            milestones.forEach(seconds => {
+
+                if (
+                    watchTime >= seconds &&
+                    !reachedMilestones.has(seconds)
+                ) {
+
+                    reachedMilestones.add(seconds);
+
+                    Analytics.track("showcase_engagement", {
+                        project_name: projectName,
+                        watch_seconds: seconds
+                    });
+
+                }
+
+            });
+
+        });
+
+
+        const resetBaseline = () => {
+            previousTime = null;
+        };
+
+        video.addEventListener("pause", resetBaseline);
+        video.addEventListener("seeking", resetBaseline);
+
+        document.addEventListener(
+            "visibilitychange",
+            resetBaseline
+        );
+
+    });
+
+
+    // ==============================
+    // PROJECT VISIBILITY
+    // ==============================
+
+    const projectObserver = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            const card = entry.target;
+            const projectName = card.dataset.project;
+
+            if (visibilityTimers.has(card)) {
+
+                clearTimeout(visibilityTimers.get(card));
+                visibilityTimers.delete(card);
+
+            }
+
+            if (
+                !entry.isIntersecting ||
+                entry.intersectionRatio < 0.5 ||
+                viewedProjects.has(projectName)
+            ) return;
+
+
+            const timer = setTimeout(() => {
+
+                visibilityTimers.delete(card);
+
+                if (!hasConsent() || document.hidden) return;
+
+                viewedProjects.add(projectName);
+
+                Analytics.track("project_view", {
+                    project_name: projectName
+                });
+
+            }, 2000);
+
+            visibilityTimers.set(card, timer);
+
+        });
+
+    }, {
+        threshold: 0.5
+    });
+
+
+    document.querySelectorAll(".projects article[data-project]")
+        .forEach(card => projectObserver.observe(card));
+
+
+    // ==============================
+    // SECTION VISIBILITY
+    // ==============================
+
+    const sectionObserver = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            const section = entry.target.closest("section");
+
+            const sectionName = section.id;
+
+            if (
+                !entry.isIntersecting ||
+                entry.intersectionRatio < 0.5 ||
+                !hasConsent() ||
+                document.hidden ||
+                viewedSections.has(sectionName)
+            ) return;
+
+            viewedSections.add(sectionName);
+
+            Analytics.track("section_view", {
+                section_name: sectionName
+            });
+
+        });
+
+    }, {
+        threshold: 0.5
+    });
+
+
+    document.querySelectorAll("section[id] > h2")
+        .forEach(heading => sectionObserver.observe(heading));
+
+});
