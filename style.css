@@ -797,3 +797,75 @@ footer {
     }
 
 }
+
+
+/* ==============================
+   20. ANALYTICS CONSENT
+============================== */
+
+.consent-banner {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+
+    width: 420px;
+    max-width: calc(100% - 48px);
+
+    padding: 24px;
+
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+
+    z-index: 1000;
+}
+
+.consent-banner[hidden] {
+    display: none;
+}
+
+.consent-banner h3 {
+    margin-bottom: 10px;
+}
+
+.consent-banner p:not(.eyebrow) {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.consent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.consent-actions .button {
+    flex: 1;
+    padding: 10px 14px;
+    font-size: 12px;
+}
+
+#analytics-settings {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+}
+
+#analytics-settings:hover {
+    color: var(--accent);
+}
+
+@media (max-width: 650px) {
+
+    .consent-banner {
+        bottom: 16px;
+        right: 16px;
+        max-width: calc(100% - 32px);
+    }
+
+}

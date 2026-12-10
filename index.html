@@ -8,8 +8,9 @@
 
     <title>Luxquetazz — Roblox Game Engineer</title>
 
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=10">
     <script src="script.js" defer></script>
+    <script src="analytics.js" defer></script>
 </head>
 
 <body>
@@ -633,7 +634,54 @@
     <footer class="wrap">
         <span>© 2026 Luxquetazz</span>
         <a href="#">Back to top ↑</a>
+
+        <button id="analytics-settings" type="button">
+            Privacy settings
+        </button>
     </footer>
+
+
+    <!-- ANALYTICS CONSENT -->
+
+    <aside
+        id="analytics-consent"
+        class="consent-banner"
+        aria-label="Analytics preferences"
+        hidden
+    >
+
+        <p class="eyebrow">PRIVACY / ANALYTICS</p>
+
+        <h3>Your privacy matters.</h3>
+
+        <p>
+            This website uses Google Analytics to understand
+            visitor interactions and improve the portfolio.
+            Optional analytics cookies are only enabled
+            with your permission.
+        </p>
+
+        <div class="consent-actions">
+
+            <button
+                id="analytics-accept"
+                class="button primary"
+                type="button"
+            >
+                Accept analytics
+            </button>
+
+            <button
+                id="analytics-reject"
+                class="button"
+                type="button"
+            >
+                Decline
+            </button>
+
+        </div>
+
+    </aside>
 
 </body>
 </html>
