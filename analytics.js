@@ -6,6 +6,47 @@ const Analytics = (() => {
 
     let initialized = false;
 
+
+    function clearAnalyticsCookies() {
+
+        const cookies = document.cookie.split(";");
+
+        cookies.forEach(cookie => {
+
+            const name = cookie.split("=")[0].trim();
+
+            if (name === "_ga" || name.startsWith("_ga_")) {
+
+                const paths = new Set(["/"]);
+
+                let path = "";
+
+                location.pathname.split("/").filter(Boolean)
+                    .forEach(segment => {
+                        path += "/" + segment;
+                        paths.add(path);
+                        paths.add(path + "/");
+                    });
+
+                paths.forEach(path => {
+
+                    const expiration =
+                        `${name}=; Max-Age=0; path=${path}`;
+
+                    document.cookie = expiration;
+
+                    document.cookie =
+                        `${expiration}; domain=${location.hostname}`;
+
+                });
+
+            }
+
+        });
+
+    }
+
+
     function initialize() {
 
         if (initialized) return;
@@ -44,6 +85,7 @@ const Analytics = (() => {
 
     }
 
+    
     function setConsent(accepted) {
 
         localStorage.setItem(
@@ -53,17 +95,28 @@ const Analytics = (() => {
 
         if (accepted) {
 
+            window[`ga-disable-${MEASUREMENT_ID}`] = false;
+
             initialize();
 
-        } else if (initialized) {
+        } else {
 
             window[`ga-disable-${MEASUREMENT_ID}`] = true;
 
-            location.reload();
+            clearAnalyticsCookies();
+
+            if (initialized) {
+
+                initialized = false;
+
+                location.reload();
+
+            }
 
         }
 
     }
+
 
     function getConsent() {
 
