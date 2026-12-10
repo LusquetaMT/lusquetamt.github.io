@@ -583,3 +583,217 @@ footer {
     color: var(--accent);
     min-height: 22px;
 }
+
+
+/* ==============================
+   17. PROFESSIONAL JOURNEY
+============================== */
+
+.professional-journey {
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid var(--line);
+}
+
+.journey-title {
+    font-size: clamp(28px, 3.5vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.journey-intro {
+    max-width: 700px;
+}
+
+
+/* ==============================
+   18. CAREER TIMELINE
+============================== */
+
+.timeline {
+    list-style: none;
+    margin-top: 40px;
+    margin-left: 8px;
+    padding-left: 32px;
+
+    border-left: 1px solid var(--line);
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 42px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+
+/* TIMELINE MARKERS */
+
+.timeline-item::before {
+    content: "";
+
+    position: absolute;
+    top: 7px;
+    left: -38px;
+
+    width: 11px;
+    height: 11px;
+
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--bg);
+}
+
+.timeline-item.current::before {
+    background: var(--accent);
+    box-shadow: 0 0 0 5px rgba(184, 243, 122, 0.1);
+}
+
+
+/* TIMELINE HEADING */
+
+.timeline-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 10px;
+}
+
+.timeline-date {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+}
+
+.timeline-current {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 3px 9px;
+
+    color: var(--accent);
+    background: rgba(184, 243, 122, 0.08);
+    border: 1px solid rgba(184, 243, 122, 0.2);
+    border-radius: 4px;
+
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+
+/* TIMELINE CONTENT */
+
+.timeline-item h3 {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+
+    margin-bottom: 4px;
+}
+
+.timeline-company {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+
+    margin-bottom: 12px;
+}
+
+.timeline-description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.75;
+
+    max-width: 760px;
+    margin-bottom: 16px;
+}
+
+
+/* TIMELINE TECHNOLOGY TAGS */
+
+.timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.timeline-tags span {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+
+    transition:
+        border-color var(--transition),
+        color var(--transition);
+}
+
+.timeline-tags span:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+
+/* ==============================
+   19. TIMELINE RESPONSIVENESS
+============================== */
+
+@media (max-width: 650px) {
+
+    .professional-journey {
+        margin-top: 40px;
+        padding-top: 32px;
+    }
+
+    .timeline {
+        margin-top: 28px;
+        padding-left: 24px;
+    }
+
+    .timeline-item {
+        padding-bottom: 32px;
+    }
+
+    .timeline-item::before {
+        left: -30px;
+    }
+
+    .timeline-item h3 {
+        font-size: 20px;
+    }
+
+    .timeline-description {
+        font-size: 14px;
+    }
+
+    .timeline-company {
+        font-size: 13px;
+    }
+
+    .timeline-tags {
+        gap: 6px;
+    }
+
+    .timeline-tags span {
+        font-size: 10px;
+        padding: 4px 8px;
+    }
+
+}
