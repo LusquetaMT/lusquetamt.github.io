@@ -141,6 +141,12 @@ copyDiscordButton.addEventListener("click", async () => {
 
         await navigator.clipboard.writeText("Luxquetazz");
 
+        if (typeof Analytics !== "undefined") {
+            Analytics.track("discord_copy", {
+                contact_channel: "discord"
+            });
+        }
+
         status.textContent = "Discord username copied.";
 
     } catch {
@@ -148,5 +154,55 @@ copyDiscordButton.addEventListener("click", async () => {
         status.textContent = "Discord username: Luxquetazz";
 
     }
+
+});
+
+
+// ==============================
+// CONTACT & CTA TELEMETRY
+// ==============================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const contactChannels = {
+        "discord.com": "discord",
+        "mailto:": "email",
+        "x.com": "twitter",
+        "roblox.com": "roblox"
+    };
+
+    document.querySelectorAll("#contact a.button").forEach(link => {
+
+        const href = link.getAttribute("href");
+
+        const domain = Object.keys(contactChannels).find(
+            key => href.includes(key)
+        );
+
+        if (!domain) return;
+
+        link.addEventListener("click", () => {
+
+            Analytics.track("contact_click", {
+                contact_channel: contactChannels[domain]
+            });
+
+        });
+
+    });
+
+    document.querySelectorAll(".hero .actions a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            Analytics.track("cta_click", {
+                cta_name: link.getAttribute("href") === "#work"
+                    ? "view_work"
+                    : "lets_work_together"
+            });
+
+        });
+
+    });
 
 });
