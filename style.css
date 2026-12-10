@@ -559,3 +559,27 @@ footer {
     }
 
 }
+
+#copy-discord {
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+}
+
+#copy-discord:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+#contact .contact-detail {
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+#copy-status {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--accent);
+    min-height: 22px;
+}
