@@ -7,6 +7,65 @@ const Analytics = (() => {
     let initialized = false;
 
 
+    // ==============================
+    // CAMPAIGN REFERENCES
+    // ==============================
+
+    const REFERRALS = {
+        hdvs: {
+            source: "discord",
+            medium: "organic",
+            content: "HiddenDevs"
+        },
+        rdvs: {
+            source: "discord",
+            medium: "organic",
+            content: "RoDevs"
+        },
+        twt: {
+            source: "twitter",
+            medium: "organic",
+            content: "profile"
+        },
+        dvfr: {
+            source: "roblox_devforum",
+            medium: "organic",
+            content: "profile"
+        }
+    };
+
+
+    function getCampaignParameters() {
+
+        const params = new URLSearchParams(location.search);
+
+        // Preserve explicit UTM campaigns.
+        if ([...params.keys()].some(key => key.startsWith("utm_"))) {
+            return {};
+        }
+
+        const ref = params.get("ref")?.toLowerCase();
+
+        if (!ref || !Object.hasOwn(REFERRALS, ref)) {
+            return {};
+        }
+
+        const campaign = REFERRALS[ref];
+
+        return {
+            campaign_source: campaign.source,
+            campaign_medium: campaign.medium,
+            campaign_name: "Commissions",
+            campaign_content: campaign.content
+        };
+
+    }
+
+
+    // ==============================
+    // COOKIE MANAGEMENT
+    // ==============================
+
     function clearAnalyticsCookies() {
 
         const cookies = document.cookie.split(";");
@@ -47,9 +106,15 @@ const Analytics = (() => {
     }
 
 
+    // ==============================
+    // ANALYTICS INITIALIZATION
+    // ==============================
+
     function initialize() {
 
         if (initialized) return;
+
+        if (getConsent() !== "accepted") return;
 
         initialized = true;
 
@@ -59,12 +124,13 @@ const Analytics = (() => {
             window.dataLayer.push(arguments);
         };
 
-        gtag("js", new Date());
+        window.gtag("js", new Date());
 
-        gtag("config", MEASUREMENT_ID, {
+        window.gtag("config", MEASUREMENT_ID, {
             send_page_view: true,
             allow_google_signals: false,
-            allow_ad_personalization_signals: false
+            allow_ad_personalization_signals: false,
+            ...getCampaignParameters()
         });
 
         const script = document.createElement("script");
@@ -77,15 +143,18 @@ const Analytics = (() => {
 
     }
 
+
     function track(eventName, parameters = {}) {
 
         if (!initialized) return;
+
+        if (getConsent() !== "accepted") return;
 
         window.gtag("event", eventName, parameters);
 
     }
 
-    
+
     function setConsent(accepted) {
 
         localStorage.setItem(
@@ -123,6 +192,7 @@ const Analytics = (() => {
         return localStorage.getItem(CONSENT_KEY);
 
     }
+
 
     return {
         initialize,
